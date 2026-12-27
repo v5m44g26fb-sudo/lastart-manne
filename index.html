@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#14161d">
 <title>デビュー前の彼らに出会う件【マンネ編】| フィクション</title>
+<meta name="description" content="2015年、6歳10ヶ月でSMに入所したナオ。女であることを隠し、男子練習生として生きる二重生活と、2023年のLASTART選抜を描くスマホ風SNSフィクションゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="デビュー前の彼らに出会う件【マンネ編】">
+<meta property="og:description" content="年齢は最年少、入所順は全員の先輩。8年間の二重生活と、選抜の夏が始まる。スマホ風SNSフィクションゲーム。">
+<meta property="og:image" content="assets/group2023.jpg">
+<link rel="icon" href="assets/av-nao.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#111;--sub:#8e8e93;--bg:#f2f2f7;--red:#ff3b30;--line:#e3e3e8;--kakao:#fee500;--linegrn:#06c755;--ease:cubic-bezier(.25,.9,.3,1)}
@@ -299,10 +305,10 @@ body{height:var(--app-h);min-height:0;overflow:hidden}
 .page-head{padding:7px 12px 3px}
 .page-head h1{font-size:15px}
 .page-head p{display:none}
-.page-head .src{display:-webkit-box;font-size:9.5px;line-height:1.5;margin-top:2px;color:#7e8595;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.page-head .src{display:block;font-size:9.5px;line-height:1.5;margin-top:2px;color:#7e8595}
 }
 .statusbar{mix-blend-mode:difference}
-.home-scroll{padding-top:60px;padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+.home-scroll{padding-top:60px;padding-bottom:20px;margin-bottom:calc(104px + env(safe-area-inset-bottom))}
 .dock{bottom:calc(10px + env(safe-area-inset-bottom))}
 .homebar{bottom:calc(5px + env(safe-area-inset-bottom))}
 /* ===== v2: motion / tap feedback ===== */
@@ -1412,7 +1418,7 @@ body.a11y-rm .t-strip img{animation:none}
 <button class="t-btn sub" id="t-ends">エンディングコレクション <span id="t-ends-n"></span></button>
 <div class="t-note">実在の人物・番組を題材にした創作フィクション（ファンメイド作品）です。会話やナオの結果は創作であり、史実の選抜結果とは異なる分岐を含みます。</div>
 <div class="t-note" style="font-size:9px;line-height:1.55;opacity:.72">追加写真の一部は Wikimedia Commons のCCライセンス写真などです（トッポッキ＝jetalone／CC BY 2.0、漢江の夜景＝d'n'c／CC BY-SA 2.0（カバー写真は別トリミング・反転の加工版）、東京ドーム＝ClarkSui／CC BY-SA 3.0、弘大の通り＝Minseong Kim／CC BY-SA 4.0、サムギョプサル＝revi／CC BY 2.0 KR、景福宮＝Kokiri／CC BY-SA 3.0、Nソウルタワー＝lumoplank／CC0、大阪城＝Martin Falbisoner／CC BY-SA 4.0（母のカバー写真は別トリミングの加工版）、広蔵市場のチヂミ＝Bo Park（米陸軍）／パブリックドメイン、パン屋のショーケース＝Steam Pipe Trunk Distribution Venue／CC BY 2.0、明洞の夜＝Christian Bolz／CC BY-SA 4.0）。BGM・効果音は端末内で合成したオリジナルです。</div>
-<div class="t-ver">マンネ編 v65</div>
+<div class="t-ver">マンネ編 v66</div>
 </div>
 </div>
 <!-- INTRO -->
@@ -3536,7 +3542,7 @@ function openTTLive(){if(!S.ended&&S.scene<1){toast("今は配信していない
  /* v17: the comment field is a real input — sending echoes your own comment into the stream and answers with the free-chat send pattern (dim until text, press-scale, a small pop + sfx("send") + light buzz when it lands). Session-only display: nothing is written to the save, and no viewer meaning, number or story state changes (the viewer target only breathes the same way a fan comment makes it breathe) */
  const liIn=$("#lv-in"),liSnd=$("#lv-send");
  if(liIn&&liSnd){const syncLv=()=>liSnd.classList.toggle("off",!liIn.value.trim());liIn.addEventListener("input",syncLv);
- const lvSend=()=>{const v=liIn.value.trim();if(!v)return;const d=document.createElement("div");d.className="lv-cmt me";d.innerHTML=`<b>${esc(typeof prof!=="undefined"&&prof.name?prof.name:"ナオ")}</b>${esc(v)}`;box.appendChild(d);while(box.children.length>6)box.removeChild(box.firstChild);if(lvLive)viewers=Math.max(9000,viewers+Math.floor(Math.random()*25)-6);liIn.value="";syncLv();liSnd.classList.remove("sent");void liSnd.offsetWidth;liSnd.classList.add("sent");setTimeout(()=>liSnd.classList.remove("sent"),340);sfx("send");buzz(10);};
+ const lvSend=()=>{const v=liIn.value.trim();if(!v)return;const d=document.createElement("div");d.className="lv-cmt me";d.innerHTML=`<b>${esc((()=>{try{const _p=JSON.parse(localStorage.getItem("lastart-manne-prof")||"{}");return _p&&_p.name?_p.name:"ナオ";}catch(e){return "ナオ";}})())}</b>${esc(v)}`;box.appendChild(d);while(box.children.length>6)box.removeChild(box.firstChild);if(lvLive)viewers=Math.max(9000,viewers+Math.floor(Math.random()*25)-6);liIn.value="";syncLv();liSnd.classList.remove("sent");void liSnd.offsetWidth;liSnd.classList.add("sent");setTimeout(()=>liSnd.classList.remove("sent"),340);sfx("send");buzz(10);};
  liSnd.addEventListener("click",lvSend);liIn.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229)lvSend();});}
 }
 function openTTShare(i){const p=ttList[i];if(!p)return;
@@ -3784,7 +3790,7 @@ window.addEventListener("resize",fit);if(window.visualViewport)window.visualView
 function hasProgress(){try{const j=JSON.parse(localStorage.getItem(SKEY));return !!(j&&(j.scene>0||j.step>0||j.shown>0||j.ended||(j.memos&&j.memos.length)));}catch(e){return false;}}
 function renderTitle(){const hp=hasProgress();const c=$("#t-cont");c.disabled=!hp;const _en=$("#t-ends-n");if(_en)_en.textContent="（"+Object.keys(endingsGot()).length+" / "+Object.keys(ENDINGS).length+"）";
  $("#t-save").textContent=S.ended?"セーブデータあり ― エンディング到達済み（フリーチャット解放中）":hp?("セーブデータあり ― つぎ：「"+(SCENES[S.scene]?SCENES[S.scene].title:"")+"」"):"セーブデータはありません";}
-$("#t-start").addEventListener("click",()=>{if(hasProgress()&&!confirm("今のセーブを消して、最初から始める？"))return;if(hasProgress()){localStorage.removeItem(SKEY);load();applyA11y();renderHome();}show("lock");});
+$("#t-start").addEventListener("click",()=>{if(hasProgress()&&!confirm("今のセーブを消して、最初から始める？"))return;if(hasProgress()){localStorage.removeItem(SKEY);localStorage.removeItem(UKEY);load();applyA11y();renderHome();}show("lock");});
 $("#t-cont").addEventListener("click",()=>{if(hasProgress())show("home");});
 $("#t-ends").addEventListener("click",()=>openEndCol());
 $("#homebar").addEventListener("click",()=>{if(CUR==="home"&&homeEdit){exitEdit();return;}if(CUR!=="title"&&CUR!=="lock"&&CUR!=="call")show("home");});
@@ -4056,7 +4062,7 @@ function openKakaoPay(kind){const partners=Object.keys(THREADS).filter(id=>THREA
  $("#kp-go").addEventListener("click",()=>{
   if(kind==="charge"){kkPayBal+=amt;kkPayHist.unshift(["충전",amt]);kkPayDone("충전이 완료됐어요 · 잔액 "+won(kkPayBal));}
   else if(kkPayBal<amt){toast("잔액이 부족해요. 먼저 충전해 주세요.");return;}
-  else if(kind==="send"){const to=$("#kp-to");const nm=to?castName(to.value):"친구";kkPayBal-=amt;kkPayHist.unshift([nm+"님에게 송금",-amt]);kkPayDone(nm+"님에게 "+won(amt)+" 보냈어요 · 잔액 "+won(kkPayBal));}
+  else if(kind==="send"){const to=$("#kp-to");const nm=to?(to.selectedOptions[0]?.textContent||"친구"):"친구";kkPayBal-=amt;kkPayHist.unshift([nm+"님에게 송금",-amt]);kkPayDone(nm+"님에게 "+won(amt)+" 보냈어요 · 잔액 "+won(kkPayBal));}
   else{kkPayBal-=amt;kkPayHist.unshift(["결제 · SM 스토어",-amt]);kkPayDone("결제가 완료됐어요 · 잔액 "+won(kkPayBal));}});}
 const MORE_DEFS=[
  {go(){const id="melon";kkSheet("멜론",`<p style="font-size:13px;color:#8e8e93;margin:0 0 6px">실시간 차트 TOP 5 · 곡을 누르면 재생 표시가 켜져요</p>${["Lucifer - SHINee","Hands Up - NCT NEW TEAM","Love 119 - RIIZE","WISH - NCT WISH","Siren - RIIZE"].map((t,i)=>`<button class="ks-hrow" data-mel="${i}" style="width:100%;background:none;border:none;border-bottom:1px solid #f0f0f3;font-family:inherit;cursor:pointer;text-align:left"><span><b style="color:#00cd3c;margin-right:8px">${i+1}</b>${t}</span><b data-melic="${i}">${kkMelon===i?"❚❚":"▶"}</b></button>`).join("")}`);
@@ -4087,7 +4093,7 @@ function openMoreRow(k){
  if(k==="notice")kkSheet("공지사항",[["[안내] 카카오톡 10.3.5 업데이트","2023.09"],["[점검] 새벽 시간대 일부 서비스 점검 안내","2023.08"],["[이벤트] 추석 연휴 선물하기 이벤트","2023.09"]].map(x=>`<div class="ks-hrow"><span>${x[0]}</span><b style="color:#8e8e93;font-weight:500">${x[1]}</b></div>`).join(""));
  else if(k==="lab")kkSheet("실험실",[["말풍선 번역","켜면 외국어 말풍선을 바로 번역해요"],["조용한 채팅방","알림 없이 조용히 나가요"]].map((x,i)=>`<div class="ks-hrow"><span>${x[0]}<br><small style="color:#8e8e93">${x[1]}</small></span><button class="mini-btn" data-klab="${i}">켜기</button></div>`).join("")),document.querySelectorAll("#ovl [data-klab]").forEach(b=>b.addEventListener("click",()=>{b.textContent=b.textContent==="켜기"?"켜짐":"켜기";}));
  else if(k==="cs")kkSheet("고객센터 / 도움말",`<p style="font-size:13.5px;line-height:1.8">자주 묻는 질문<br>· 송금이 안 될 때<br>· 채팅방 백업 방법<br>· 계정 잠금 해제<br><br>운영 시간 평일 10:00 – 18:00</p>`);
- else if(k==="ver")kkSheet("버전 정보",`<p style="font-size:13.5px;line-height:1.8">카카오톡 10.3.5 (2023)<br>이 작품 『マンネ編』 v65<br><br>더보기의 서비스와 pay는 v60에서 전부 열리는 연출になりました.</p>`);}
+ else if(k==="ver")kkSheet("버전 정보",`<p style="font-size:13.5px;line-height:1.8">카카오톡 10.3.5 (2023)<br>이 작품 『マンネ編』 v66<br><br>더보기의 서비스와 pay는 v60에서 전부 열리는 연출になりました.</p>`);}
 function kakaoShopHTML(){const list=KS_PRODS.map((p,i)=>[p,i]).filter(x=>ksCat==="전체"||x[0].cat===ksCat);
  let h=`<div class="ks-ban"><b>카카오 쇼핑하기</b><span>2023년 여름 ― 방송 응원 선물로 인기인 기프티콘 모음</span></div>`;
  if(ksCart.length)h+=`<button class="ks-cartbar" data-kscart2><span>장바구니</span><span>${ksCart.reduce((a,c)=>a+c.q,0)}개 · ${won(ksCart.reduce((a,c)=>a+ksPrice(KS_PRODS[c.i])*c.q,0))}</span></button>`;
@@ -4527,7 +4533,7 @@ img.ldf{transition:opacity .45s var(--ease)}
 #v-title .t-btn.main{padding:15px;font-size:16.5px}
 #v-title .t-btn.sub{background:linear-gradient(180deg,rgba(19,26,44,.60),rgba(10,14,25,.54));-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.30);font-size:14.5px;padding:12px;color:#eef3fb}
 .t-note{text-align:left;font-size:9.5px;line-height:1.65;color:rgba(255,255,255,.48);padding:0 2px}
-.t-note + .t-note{font-size:8.5px!important;line-height:1.5!important}
+.t-note + .t-note{font-size:10.5px!important;line-height:1.6!important;color:rgba(255,255,255,.88);opacity:1!important}
 .t-ver{text-align:right;font-size:9.5px;letter-spacing:.26em;color:rgba(255,255,255,.40);margin-top:3px}
 #v-chat .chead{-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 rgba(20,35,60,.05),0 10px 28px rgba(20,35,60,.07)}
 #v-chat.kakao .chead{background:rgba(178,199,218,.86)}
@@ -4565,7 +4571,7 @@ img.ldf{transition:opacity .45s var(--ease)}
 .note-it .nt{display:block;font-size:13.5px;font-weight:700;color:#232a3d}
 .note-it .nb{display:block;font-size:12px;color:#7a8194;margin-top:3px;line-height:1.55}
 .note-lock{color:#8a93a5}
-@media (max-height:720px){.t-main{margin-top:5vh}#v-title .t-logo{font-size:40px}.t-title{font-size:24px;margin-top:9px}.t-sub{font-size:11.5px;line-height:1.6;margin-top:8px}.t-foot{gap:7px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}#v-title .t-btn.main{padding:12px;font-size:15.5px}#v-title .t-btn.sub{padding:10px;font-size:13.5px}.t-note{font-size:9px;line-height:1.5}.t-note + .t-note{font-size:8px!important;line-height:1.45!important}.t-save{min-height:14px}}
+@media (max-height:720px){.t-main{margin-top:5vh}#v-title .t-logo{font-size:40px}.t-title{font-size:24px;margin-top:9px}.t-sub{font-size:11.5px;line-height:1.6;margin-top:8px}.t-foot{gap:7px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}#v-title .t-btn.main{padding:12px;font-size:15.5px}#v-title .t-btn.sub{padding:10px;font-size:13.5px}.t-note{font-size:9px;line-height:1.5}.t-note + .t-note{font-size:9.5px!important;line-height:1.5!important}.t-save{min-height:14px}}
 /* ===== v48: app screens fashion pass (display only) — v42 rebuilt the home and v47 the title + reading screens; this round brings every OTHER in-phone app surface up to the same language (glass headers, hairline rings, two-step shadows, the work's blue accent), while each app keeps its own real-world manners (Kakao's yellow bubbles, TikTok's black stage and red, the iOS grouped settings). HEADERS: the shared white app headers (.ahead for roster / calendar / photos / music / notes / settings, the talk-list .tk-head, IG's .ig-head / .ig-phead, the overlay page header .dm-head and the Kakao .kk-head) stop being solid white slabs with a hard rule — they take the v47 chat header's glass (translucent white, blur 18px saturate 1.5, a hairline foot and the same soft layer shadow), and their back chevrons move into the same quiet 36px round chip (a neutral glass tint that also reads on the coloured / dark .dm-head variants, whose inline backgrounds keep winning over the glass exactly as before). The phone app's big title header takes the same glass over its grey ground. BOTTOM BARS: the talk tab bar, the IG nav, the Photos tab bar and the phone tab bar become frosted glass (blur 20px, hairline top); TikTok's black nav takes the dark version of the same glass — its layout, icons and the v11 caption block (.tt-info bottom) are NOT touched. CARDS: the roster, calendar and music-library surfaces gain the cool paper ground the notes' warm paper suggested (#f7f8fb -> #eff2f7), so their white cards float as cards — roster cards and calendar events take the v47 notes-card spec (20px / 18px radius, hairline ring rgba(24,32,54,.07), two-step shadow), the calendar's month headers become letterspaced labels with the roster's blue gradient tick, and the roster search turns into a white pill with a hairline ring on the new ground. Settings' profile card and groups take the same card spec (radius 12 -> 20) and its search becomes the same white pill. Photos' album rows become white cards with the two-step shadow instead of flat full-width rows (the library grid itself stays edge-to-edge, as the real Photos app is). Music's artwork takes rounder corners (11 -> 16px, the lock overlay follows) and a deeper two-step shadow, and its library section becomes a card on the new ground. IG's profile buttons gain a hairline inset ring; the TikTok profile avatar gains a hairline ring and a deep soft shadow and its tab rule softens to a white hairline. The photo viewer's prev / next plates become glass chips. Sheets gain a deeper upward shadow so they read as a layer over the dim. The ending card deepens into the v47 dark glass (darker ground, quieter ring, two-step dark shadow). COLLISION FIX FOUND IN THIS PASS: the v47 block's bare .miss rule (the mission option cards inside the chat panel) also matched the phone app's missed-call name (.tel-row .tn.miss), painting it as a floating white card inside the recents row and stretching the row — measured in a real drive (the name span computed at 47px tall with the mission card's radius / gradient / shadow). The last rule of this block neutralises the collision on the phone side only; the mission cards keep their v47 styling untouched. DELIBERATELY HELD: the TikTok feed itself (a full-bleed media stage — only its nav glass changes), LINE VOOM cards and the news rows (full-bleed list manners of the real apps), the call screen (the iOS call UI, already over a blurred photo), the Kakao/LINE chat bodies and bubbles (v47), and every app icon (v35/v42). No story text, choice wording or effect, number, threshold, ending, PHOTOS order or save data is touched: every script block stays byte-identical to v47, and the v11 TikTok caption position (.tt-info bottom) is NOT in this block ===== */
 .ahead,.tk-head,.ig-head,.ig-phead,.dm-head,.kk-head{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(24,32,54,.07);box-shadow:0 1px 0 rgba(20,35,60,.04),0 10px 28px rgba(20,35,60,.07)}
 .ahead .back,.dm-head .back,.ig-phead .back,.kk-head .back{width:36px;height:36px;border-radius:50%;background:rgba(120,128,145,.13);box-shadow:inset 0 0 0 1px rgba(120,128,145,.16);display:flex;align-items:center;justify-content:center;font-size:22px;padding:0;color:#232a3d}
