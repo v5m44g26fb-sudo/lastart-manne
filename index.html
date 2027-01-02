@@ -1418,7 +1418,7 @@ body.a11y-rm .t-strip img{animation:none}
 <button class="t-btn sub" id="t-ends">エンディングコレクション <span id="t-ends-n"></span></button>
 <div class="t-note">実在の人物・番組を題材にした創作フィクション（ファンメイド作品）です。会話やナオの結果は創作であり、史実の選抜結果とは異なる分岐を含みます。</div>
 <div class="t-note" style="font-size:9px;line-height:1.55;opacity:.72">追加写真の一部は Wikimedia Commons のCCライセンス写真などです（トッポッキ＝jetalone／CC BY 2.0、漢江の夜景＝d'n'c／CC BY-SA 2.0（カバー写真は別トリミング・反転の加工版）、東京ドーム＝ClarkSui／CC BY-SA 3.0、弘大の通り＝Minseong Kim／CC BY-SA 4.0、サムギョプサル＝revi／CC BY 2.0 KR、景福宮＝Kokiri／CC BY-SA 3.0、Nソウルタワー＝lumoplank／CC0、大阪城＝Martin Falbisoner／CC BY-SA 4.0（母のカバー写真は別トリミングの加工版）、広蔵市場のチヂミ＝Bo Park（米陸軍）／パブリックドメイン、パン屋のショーケース＝Steam Pipe Trunk Distribution Venue／CC BY 2.0、明洞の夜＝Christian Bolz／CC BY-SA 4.0）。BGM・効果音は端末内で合成したオリジナルです。</div>
-<div class="t-ver">マンネ編 v76</div>
+<div class="t-ver">マンネ編 v77</div>
 </div>
 </div>
 <!-- INTRO -->
@@ -4133,7 +4133,7 @@ function openMoreRow(k){
  if(k==="notice")kkSheet("공지사항",[["[안내] 카카오톡 10.3.5 업데이트","2023.09"],["[점검] 새벽 시간대 일부 서비스 점검 안내","2023.08"],["[이벤트] 추석 연휴 선물하기 이벤트","2023.09"]].map(x=>`<div class="ks-hrow"><span>${x[0]}</span><b style="color:#8e8e93;font-weight:500">${x[1]}</b></div>`).join(""));
  else if(k==="lab")kkSheet("실험실",[["말풍선 번역","켜면 외국어 말풍선을 바로 번역해요"],["조용한 채팅방","알림 없이 조용히 나가요"]].map((x,i)=>`<div class="ks-hrow"><span>${x[0]}<br><small style="color:#8e8e93">${x[1]}</small></span><button class="mini-btn" data-klab="${i}">켜기</button></div>`).join("")),document.querySelectorAll("#ovl [data-klab]").forEach(b=>b.addEventListener("click",()=>{b.textContent=b.textContent==="켜기"?"켜짐":"켜기";}));
  else if(k==="cs")kkSheet("고객센터 / 도움말",`<p style="font-size:13.5px;line-height:1.8">자주 묻는 질문<br>· 송금이 안 될 때<br>· 채팅방 백업 방법<br>· 계정 잠금 해제<br><br>운영 시간 평일 10:00 – 18:00</p>`);
- else if(k==="ver")kkSheet("버전 정보",`<p style="font-size:13.5px;line-height:1.8">카카오톡 10.3.5 (2023)<br>이 작품 『マンネ編』 v76<br><br>더보기의 서비스와 pay는 v60에서 전부 열리는 연출になりました.</p>`);}
+ else if(k==="ver")kkSheet("버전 정보",`<p style="font-size:13.5px;line-height:1.8">카카오톡 10.3.5 (2023)<br>이 작품 『マンネ編』 v77<br><br>더보기의 서비스와 pay는 v60에서 전부 열리는 연출になりました.</p>`);}
 function kakaoShopHTML(){const list=KS_PRODS.map((p,i)=>[p,i]).filter(x=>ksCat==="전체"||x[0].cat===ksCat);
  let h=`<div class="ks-ban"><b>카카오 쇼핑하기</b><span>2023년 여름 ― 방송 응원 선물로 인기인 기프티콘 모음</span></div>`;
  if(ksCart.length)h+=`<button class="ks-cartbar" data-kscart2><span>장바구니</span><span>${ksCart.reduce((a,c)=>a+c.q,0)}개 · ${won(ksCart.reduce((a,c)=>a+ksPrice(KS_PRODS[c.i])*c.q,0))}</span></button>`;
@@ -4854,6 +4854,49 @@ renderPv=function(){_renderPv53();try{lzArm53(document.querySelector(".pv-strip"
 #fld-bar button svg{fill:rgba(255,255,255,.94)}
 /* photos tab bar: bottom clearance matched to the other tab bars so labels clear the home bar */
 .ph-tabs{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+</style>
+<style id="v77-polish">
+/* ===== v77: surface polish round (display only — better-ui values; no layout, routing, story text,
+   numbers, thresholds or save format changes, and the v11 TikTok caption position is NOT in this block)
+   (1) PRESSED STATE: tappable surfaces now answer with the standard press — scale .96 over 150ms on the
+   home / dock app icons and the lock-screen round buttons, scale .98 on full-width rows and buttons
+   (choice / bigbtn / thread / ro-card), so a tap reads as physical depression instead of only a colour
+   flash. Transitions sit on transform only, so the global reduced-motion flattening still covers them.
+   (2) HOME ENTRANCE: when the home view opens, its app icons rise in with a 100ms stagger per column
+   (fade + 8px rise, .45s standard enter curve); the dock follows as one piece. Display:none -> flex on
+   .view restarts the child animations, so the stagger replays on each unlock, and body.a11y-rm /
+   prefers-reduced-motion flatten it like every other animation in the app.
+   (3) LAYERED SHADOWS: the home widgets and app icons traded their single flat shadow for a two-stop
+   layered shadow (tight contact + soft ambient), and the dock gains the inset top highlight and hairline
+   light edge the real iOS dock carries — depth from shadow, structure from the existing borders.
+   (4) IMAGE OUTLINES: avatar and photo content images get the 1px inset outline in pure black at 10%
+   (outline-offset:-1px), so pale photo edges never melt into the white app surfaces.
+   (5) LOCK NOTIFICATIONS: the frosted panel goes to the real iOS recipe — blur 20px with saturate(160%),
+   a hairline light edge and a soft drop shadow — over the same gyeongbokgung wallpaper.
+   (6) SCROLL CONTAINMENT: the app's scroll containers take overscroll-behavior:contain, so scrolling to
+   the end of a chat or list never drags the page behind it.
+   (7) HOVER: pointer-only brightening of app icons lives behind @media (hover:hover) so touch never
+   latches a stuck hover state after a tap. ===== */
+.app .ic{transition:transform .15s ease-out}
+.app:active .ic{transform:scale(.96)}
+.lk-btn{backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);transition:transform .15s ease-out}
+.lk-btn:active{transform:scale(.96)}
+.choice,.bigbtn,.thread,.ro-card{transition:transform .15s ease-out}
+.choice:active,.bigbtn:active{transform:scale(.98)}
+@keyframes v77HomeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#v-home.on .apps .app{animation:v77HomeIn .45s cubic-bezier(.22,1,.36,1) backwards}
+#v-home.on .apps .app:nth-child(4n+2){animation-delay:.1s}
+#v-home.on .apps .app:nth-child(4n+3){animation-delay:.2s}
+#v-home.on .apps .app:nth-child(4n){animation-delay:.3s}
+#v-home.on .dock{animation:v77HomeIn .45s cubic-bezier(.22,1,.36,1) .15s backwards}
+.wid-cal,.wid-wide{box-shadow:0 2px 6px rgba(0,0,0,.16),0 14px 30px rgba(0,0,0,.24)}
+.wid-photo{box-shadow:0 2px 6px rgba(0,0,0,.16),0 14px 30px rgba(0,0,0,.24)}
+.app .ic{box-shadow:0 2px 5px rgba(0,0,0,.22),0 8px 18px rgba(0,0,0,.20)}
+.dock{border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 32px rgba(0,0,0,.28)}
+.thread img.av,.ro-card img.av,.ro-card img.ro-portrait,.me-row img.av,.msg img.av{outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.lnotif{backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.abody,#chat-body,.home-scroll,.stories{overscroll-behavior:contain}
+@media (hover:hover){.app:hover .ic{filter:brightness(1.07)}}
 </style>
 
 </body>
