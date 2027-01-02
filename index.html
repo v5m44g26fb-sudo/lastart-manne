@@ -110,7 +110,7 @@ img{user-select:none;-webkit-user-drag:none}
 .tk-head{padding:54px 16px 6px;display:flex;align-items:flex-end;justify-content:space-between;background:#fff;z-index:5;flex:none}
 .tk-head h2{font-size:23px;font-weight:700}
 .tk-icons{display:flex;gap:17px;font-size:18px;align-items:center}
-.thread{display:flex;gap:11px;padding:10px 16px;align-items:center;width:100%;text-align:left}
+.thread{display:flex;gap:11px;padding:11px 16px;align-items:center;width:100%;text-align:left;box-shadow:inset 0 -.5px 0 rgba(0,0,0,.055)}
 .thread:active{background:#f4f4f6}
 .thread img.av{width:50px;height:50px;border-radius:18px;object-fit:cover;flex:none}
 .avc{width:50px;height:50px;border-radius:18px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;font-weight:700}
@@ -1418,7 +1418,7 @@ body.a11y-rm .t-strip img{animation:none}
 <button class="t-btn sub" id="t-ends">エンディングコレクション <span id="t-ends-n"></span></button>
 <div class="t-note">実在の人物・番組を題材にした創作フィクション（ファンメイド作品）です。会話やナオの結果は創作であり、史実の選抜結果とは異なる分岐を含みます。</div>
 <div class="t-note" style="font-size:9px;line-height:1.55;opacity:.72">追加写真の一部は Wikimedia Commons のCCライセンス写真などです（トッポッキ＝jetalone／CC BY 2.0、漢江の夜景＝d'n'c／CC BY-SA 2.0（カバー写真は別トリミング・反転の加工版）、東京ドーム＝ClarkSui／CC BY-SA 3.0、弘大の通り＝Minseong Kim／CC BY-SA 4.0、サムギョプサル＝revi／CC BY 2.0 KR、景福宮＝Kokiri／CC BY-SA 3.0、Nソウルタワー＝lumoplank／CC0、大阪城＝Martin Falbisoner／CC BY-SA 4.0（母のカバー写真は別トリミングの加工版）、広蔵市場のチヂミ＝Bo Park（米陸軍）／パブリックドメイン、パン屋のショーケース＝Steam Pipe Trunk Distribution Venue／CC BY 2.0、明洞の夜＝Christian Bolz／CC BY-SA 4.0）。BGM・効果音は端末内で合成したオリジナルです。</div>
-<div class="t-ver">マンネ編 v77</div>
+<div class="t-ver">マンネ編 v78</div>
 </div>
 </div>
 <!-- INTRO -->
@@ -4133,7 +4133,7 @@ function openMoreRow(k){
  if(k==="notice")kkSheet("공지사항",[["[안내] 카카오톡 10.3.5 업데이트","2023.09"],["[점검] 새벽 시간대 일부 서비스 점검 안내","2023.08"],["[이벤트] 추석 연휴 선물하기 이벤트","2023.09"]].map(x=>`<div class="ks-hrow"><span>${x[0]}</span><b style="color:#8e8e93;font-weight:500">${x[1]}</b></div>`).join(""));
  else if(k==="lab")kkSheet("실험실",[["말풍선 번역","켜면 외국어 말풍선을 바로 번역해요"],["조용한 채팅방","알림 없이 조용히 나가요"]].map((x,i)=>`<div class="ks-hrow"><span>${x[0]}<br><small style="color:#8e8e93">${x[1]}</small></span><button class="mini-btn" data-klab="${i}">켜기</button></div>`).join("")),document.querySelectorAll("#ovl [data-klab]").forEach(b=>b.addEventListener("click",()=>{b.textContent=b.textContent==="켜기"?"켜짐":"켜기";}));
  else if(k==="cs")kkSheet("고객센터 / 도움말",`<p style="font-size:13.5px;line-height:1.8">자주 묻는 질문<br>· 송금이 안 될 때<br>· 채팅방 백업 방법<br>· 계정 잠금 해제<br><br>운영 시간 평일 10:00 – 18:00</p>`);
- else if(k==="ver")kkSheet("버전 정보",`<p style="font-size:13.5px;line-height:1.8">카카오톡 10.3.5 (2023)<br>이 작품 『マンネ編』 v77<br><br>더보기의 서비스와 pay는 v60에서 전부 열리는 연출になりました.</p>`);}
+ else if(k==="ver")kkSheet("버전 정보",`<p style="font-size:13.5px;line-height:1.8">카카오톡 10.3.5 (2023)<br>이 작품 『マンネ編』 v78<br><br>더보기의 서비스와 pay는 v60에서 전부 열리는 연출になりました.</p>`);}
 function kakaoShopHTML(){const list=KS_PRODS.map((p,i)=>[p,i]).filter(x=>ksCat==="전체"||x[0].cat===ksCat);
  let h=`<div class="ks-ban"><b>카카오 쇼핑하기</b><span>2023년 여름 ― 방송 응원 선물로 인기인 기프티콘 모음</span></div>`;
  if(ksCart.length)h+=`<button class="ks-cartbar" data-kscart2><span>장바구니</span><span>${ksCart.reduce((a,c)=>a+c.q,0)}개 · ${won(ksCart.reduce((a,c)=>a+ksPrice(KS_PRODS[c.i])*c.q,0))}</span></button>`;
@@ -4897,6 +4897,42 @@ renderPv=function(){_renderPv53();try{lzArm53(document.querySelector(".pv-strip"
 .lnotif{backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .abody,#chat-body,.home-scroll,.stories{overscroll-behavior:contain}
 @media (hover:hover){.app:hover .ic{filter:brightness(1.07)}}
+</style>
+<style id="v78-deep">
+/* ===== v78: deep UI pass (display only — story text, numbers, branching, save format untouched).
+   Found by opening the real screens (title / intro / lock / home / talk list) at 390px:
+   1) home: the last app row's labels were clipped by the dock (home-scroll bottom padding
+      was overridden down to 104px while the dock is 88px + margins) — labels now clear it.
+   2) home: folder bar pills used radius 14 against the widgets' 20 — nested-radius rule
+      (inner = outer - gap) applied, glass strengthened so they read as one family.
+   3) talk list: rows had no separator at all (flat white void) — hairline added in base rule,
+      row rhythm loosened here.
+   4) intro: the agree control is a plain .t-btn (transparent, text-only) on a dark card —
+      it read as a caption, not a button. Filled treatment, same element/routing.
+   5) lock profile card: inputs sat on #2a2e3a with a near-invisible border on a dark card —
+      border/background contrast raised.
+   6) tab bar: inactive labels #b9b9c0 on white were washed out — deepened, hairline unified.
+   7) title: the 9px credit block competed with the buttons — de-emphasised (text unchanged).
+   8) widgets: radius unified to 22, meter bars given a track so values read at a glance. ===== */
+.home-scroll{padding-bottom:126px}
+.apps{gap:17px 10px}
+.app{line-height:1.3}
+#fld-bar{gap:9px;padding:12px 16px 2px}
+#fld-bar button{border-radius:16px;background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.65);box-shadow:0 2px 5px rgba(0,0,0,.12),0 10px 22px rgba(0,0,0,.14);padding:10px 4px}
+.wid-cal,.wid-photo,.wid-wide{border-radius:22px}
+.wid-wide{padding:14px 16px}
+.wid-wide .meterbar{height:6px;border-radius:3px;background:rgba(0,0,0,.10);overflow:hidden}
+#intro-agree{display:block;width:100%;margin-top:18px;background:#f5f7fa;color:#10131a;border-radius:14px;padding:13px 0;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#intro-agree:active{transform:scale(.97);transition:transform .15s ease}
+#pin-card{border-radius:22px}
+#pin-card input{background:#333845;border-color:rgba(255,255,255,.24)}
+#pin-card input:focus{border-color:#ffd400;outline:none}
+#pin-card .pc-go{border-radius:14px}
+.tabbar{border-top:.5px solid rgba(0,0,0,.12)}
+.tabbar button{color:#8a8a91;font-size:10.5px}
+.t-foot .t-note{opacity:.62}
+.lock-time{letter-spacing:.01em}
+.thread:active{background:rgba(0,0,0,.045)}
 </style>
 
 </body>
